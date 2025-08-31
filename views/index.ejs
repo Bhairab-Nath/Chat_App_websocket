@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <style>
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .main {
+      width: 400px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 20px;
+    }
+
+    #message-container {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      background: #fafafa;
+    }
+
+    #form-container {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    #form-container form {
+      display: flex;
+      border: 1px solid black;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    #message {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+
+    #sendBtn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #sendBtn:hover {
+      background: #45a049;
+    }
+
+    </style>
+</head>
+<body>
+
+    <div class="main">
+    <h1>Chat</h1>
+    <div id = "form-container">
+    <form action="">
+        <input type="text" id="message" name="message" placeholder="Enter your message">
+        <button id = "sendBtn">Send</button>
+    </form>
+    </div>
+    <div id="message-container">
+
+    </div>
+
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+      const messageInput = document.getElementById('message')
+      const sendBtn = document.getElementById('sendBtn')
+      const allMessages = document.getElementById('message-container')
+      //username
+      const username = prompt("Enter your name:");
+
+      socket.on("message", (data)=>{
+        const p = document.createElement('p')
+        p.innerHTML = `<strong>${data.user}:</strong> ${data.message}`
+        allMessages.appendChild(p)
+      })
+
+      sendBtn.addEventListener('click',(e)=>{
+        e.preventDefault()
+        const message = messageInput.value
+        socket.emit("user-message", {user: username, message: message})  
+      })
+    </script>
+</body>
+</html>
